@@ -26,9 +26,9 @@ with two stateless Functions.
 
 | Principle | Status |
 |---|---|
-| I. Vault is the only database | ✅ No DB or auth; schema mirrored in `content.config.ts` |
+| I. Vault is the only database | ✅ No DB or auth in the publishing pipeline; schema mirrored in `content.config.ts` |
 | II. Privacy by construction | ✅ Single gate + tripwire + fixtures (fixtures added in PR #3) |
-| III. Static first | ✅ Static output; Functions stateless + cached. ⚠️ `/api/embed` has no rate limit (SHOULD) |
+| III. Static first | ✅ Static output; public data Functions stateless + cached. The separate /auth pilot in spec 003 uses no-store. ⚠️ `/api/embed` has no rate limit (SHOULD) |
 | IV. Stable URLs | ✅ v2 slugs preserved. ⚠️ Domain not yet cut over |
 | V. SG/hawker/mobile first | ✅ (expanded in 002) |
 | VI. Smallest useful version | ✅ One Worker folded into Pages Functions; no separate service |
