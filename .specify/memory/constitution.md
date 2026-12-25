@@ -1,6 +1,6 @@
 <!--
 Sync Impact Report
-- Proposed 2026-12-24: 1.0.0 → 2.0.0. Principles I and III allow only the
+- Version: 1.0.0 → 2.0.0 (2026-12-25). Principles I and III allow only the
   opt-in String ID pilot in spec 003. The vault pipeline and public pages
   keep their original rules. Spec 001's plan records the exception.
 - Version: (template) → 1.0.0 — initial ratification, reverse-engineered from the
@@ -122,4 +122,4 @@ version (MAJOR: principle removed/redefined; MINOR: principle added/expanded;
 PATCH: wording), update the Sync Impact Report, and update any spec/plan that a
 change invalidates. `/speckit-converge` treats every MUST here as a gate.
 
-**Proposed version**: 2.0.0 | **Ratified**: 2026-07-15 | **Proposed amendment**: 2026-12-24
+**Version**: 2.0.0 | **Ratified**: 2026-07-15 | **Last Amended**: 2026-12-25

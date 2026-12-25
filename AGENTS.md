@@ -31,7 +31,7 @@ work lives in each `specs/NNN-*/tasks.md`.
 
 ```bash
 npm ci
-npm run check   # syntax-checks functions/api, then the full build against tests/fixture-vault
+npm run check   # tests functions/auth, syntax-checks functions/, then the full build against tests/fixture-vault
 ```
 
 `npm run check` needs no secrets: it runs sync-vault → build-search
@@ -50,6 +50,7 @@ synthetic vault. CI runs it on every PR (`.github/workflows/ci.yml`).
 | `src/content.config.ts` | Restaurant schema (mirrors the vault's `_meta/SCHEMA.md`) |
 | `src/lib/restaurants.ts` | `getPublicRestaurants()` — the only accessor pages should use |
 | `functions/api/` | Cloudflare Pages Functions (`/api/embed`, `/api/postal`) |
+| `functions/auth/` | Optional String ID sign-in pilot (spec 003); tested by `tests/auth.test.mjs` |
 | `tests/fixture-vault/` | Synthetic notes covering each privacy-gate path |
 | `README.md` | Content flow, CI secrets, search design |
 

@@ -24,6 +24,7 @@ test('external relying party verifies the callback before opening a local sessio
   t.mock.method(globalThis, 'fetch', async (input, init) => {
     const url = new URL(input);
     assert.equal(url.origin, issuerOrigin);
+    if (mode === 'outage') throw new TypeError('fetch failed');
     if (url.pathname === '/.well-known/openid-configuration') {
       return Response.json({
         issuer: issuerOrigin,
@@ -126,6 +127,14 @@ test('external relying party verifies the callback before opening a local sessio
     assert.match(denied.headers.getSetCookie()[0], /Max-Age=0/);
   }
   assert.equal(exchanges, 8);
+
+  mode = undefined;
+  const beforeOutage = await start();
+  mode = 'outage';
+  const outage = await finish(beforeOutage);
+  assert.equal(outage.status, 503);
+  assert.match(await outage.text(), /temporarily unavailable/);
+  assert.equal(outage.headers.has('set-cookie'), false);
 
   mode = 'test';
   assert.equal((await finish(await start())).status, 403);

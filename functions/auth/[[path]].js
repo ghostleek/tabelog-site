@@ -176,10 +176,11 @@ async function signIn(request, config) {
 
 async function callback(request, config) {
   const clearTransaction = cookie(config, 'transaction', '', 0);
+  const pending = await readCookie(request, config, 'transaction');
+  // An unreachable issuer is an outage (503), not an ineligible account (403).
+  const server = pending && await discover(config);
   try {
-    const pending = await readCookie(request, config, 'transaction');
     if (!pending) throw new Error('Missing sign-in transaction');
-    const server = await discover(config);
     const client = {
       client_id: config.clientId,
       id_token_signed_response_alg: 'RS256',
