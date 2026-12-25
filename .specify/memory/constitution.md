@@ -1,5 +1,8 @@
 <!--
 Sync Impact Report
+- Version: 1.0.0 → 2.0.0 (2026-12-25). Principles I and III allow only the
+  opt-in String ID pilot in spec 003. The vault pipeline and public pages
+  keep their original rules. Spec 001's plan records the exception.
 - Version: (template) → 1.0.0 — initial ratification, reverse-engineered from the
   v3 build (2026-07-15) and UX round 2 (2026-08-15).
 - Principles added: I–VII (all new).
@@ -23,7 +26,9 @@ All restaurant data lives as one markdown note per restaurant (YAML frontmatter 
 body) in the private Obsidian vault `ghostleek/tabelog-vault`. The vault's
 `_meta/SCHEMA.md` is the data contract; `src/content.config.ts` MUST mirror it.
 
-- There MUST be no runtime database, CMS, admin UI, or auth system.
+- There MUST be no runtime database, CMS or admin UI. The sole auth
+  exception is the optional String ID pilot under /auth (spec 003). It
+  MUST NOT control public browsing or edit, publish or personalise vault data.
 - Data is changed by editing notes (Obsidian or the Telegram agent), never by the site.
 - A schema change MUST land in `_meta/SCHEMA.md`, `_meta/validate.mjs`, and
   `src/content.config.ts` together.
@@ -49,7 +54,10 @@ page component. Filtering at one chokepoint, plus a tripwire, removes that bug c
 ### III. Static First, Stateless Edges
 
 The site MUST build to static files. Server code is limited to Cloudflare Pages
-Functions that are stateless, cached, and side-effect free (`/api/embed`, `/api/postal`).
+Functions. The public data endpoints (/api/embed and /api/postal) stay
+stateless, cached and side-effect free. The /auth pilot MAY exchange an
+authorization code and set short-lived encrypted, host-only cookies.
+It MUST use no-store responses and keep identity out of static files and logs.
 
 - No server-side user state. Per-visitor features (e.g. saved places) MUST use
   browser storage and degrade gracefully when it is unavailable.
@@ -114,4 +122,4 @@ version (MAJOR: principle removed/redefined; MINOR: principle added/expanded;
 PATCH: wording), update the Sync Impact Report, and update any spec/plan that a
 change invalidates. `/speckit-converge` treats every MUST here as a gate.
 
-**Version**: 1.0.0 | **Ratified**: 2026-07-15 | **Last Amended**: 2026-10-20
+**Version**: 2.0.0 | **Ratified**: 2026-07-15 | **Last Amended**: 2026-12-25

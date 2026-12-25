@@ -9,7 +9,7 @@
     "dev": "node scripts/sync-vault.mjs && node scripts/build-search.mjs && astro dev",
     "sync": "node scripts/sync-vault.mjs",
     "build": "node scripts/sync-vault.mjs && node scripts/build-search.mjs && astro build && node scripts/check-privacy.mjs",
-    "check": "find functions -name '*.js' -o -name '*.mjs' | xargs -n1 node --check && VAULT_PATH=tests/fixture-vault npm run build && node scripts/check-country-redirect.mjs",
+    "check": "node --test tests/auth.test.mjs && find functions -name '*.js' -o -name '*.mjs' | xargs -n1 node --check && VAULT_PATH=tests/fixture-vault npm run build && node scripts/check-country-redirect.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -17,10 +17,12 @@
     "@astrojs/sitemap": "^3.7.3",
     "@tailwindcss/vite": "^4.3.2",
     "astro": "^7.0.9",
+    "jose": "6.2.15",
     "js-yaml": "^5.2.1",
     "leaflet": "^1.9.4",
     "leaflet.markercluster": "^1.5.3",
     "minisearch": "^7.2.0",
+    "oauth4webapi": "3.8.3",
     "tailwindcss": "^4.3.2"
   },
   "devDependencies": {

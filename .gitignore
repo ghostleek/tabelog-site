@@ -14,7 +14,8 @@ node_modules/
 .wrangler/
 # environment variables
 .env
-.env.production
+.env.*
+.dev.vars*
 # macOS
 .DS_Store
 public/search/

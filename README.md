@@ -32,6 +32,12 @@ npm run build                          # sync + build + privacy check
 
 The vault repo needs a `SITE_DISPATCH_PAT` secret (repo scope on this repo) for its push → `vault-updated` dispatch.
 
+## String ID pilot
+
+The optional [sign-in pilot](specs/003-string-id-sign-in/quickstart.md) lives at
+`/auth`. It needs a registered callback and Cloudflare Pages runtime bindings.
+The journal and saved places work independently of sign-in.
+
 ## Verify a publication
 
 1. Check the note in Obsidian. The public site takes entries with `public: true` and a `recommend` or `highly_recommend` rating. The build strips private comments and copies the listed photos.

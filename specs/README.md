@@ -13,6 +13,7 @@ The active feature is set in `.specify/feature.json`.
 |---|---|---|---|---|
 | 001 | [Markdown vault → static site pipeline](001-markdown-vault-pipeline/spec.md) | 2026-07-15 | Built; pipeline not yet automated end to end | 8 (6 owner) |
 | 002 | [Landing page UX: SG default, archives spotlight, save](002-landing-page-ux/spec.md) | 2026-08-15 | Built and live on tabelog.pages.dev | 5 (2 owner) |
+| 003 | [String ID sign-in](003-string-id-sign-in/spec.md) | Pending | Pilot awaiting release | 2 owner |
 
 ## Version history
 
